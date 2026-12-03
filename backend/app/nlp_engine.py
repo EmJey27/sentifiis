@@ -94,7 +94,7 @@ def preprocesar_texto(texto: str) -> str:
     texto = re.sub(r"[^a-záéíóúñü\s]", " ", texto)
     tokens = nltk.word_tokenize(texto, language="spanish")
     tokens_limpios = [
-        STEMMER_ES.stem(t) for t in tokens if t not in STOPWORDS_ES and len(t) > 2
+        STEMMER_ES.stem(t) for t in tokens if t not in STOPWORDS_ES and (len(t) > 2 or t in {"no", "ni"})
     ]
     return " ".join(tokens_limpios)
 
@@ -132,13 +132,22 @@ def analizar_comentario(texto: str) -> dict:
     probabilidades = modelo_pln.predict_proba([texto_procesado])[0]
     clases = modelo_pln.classes_
     confianza = {clase: round(float(prob) * 100, 2) for clase, prob in zip(clases, probabilidades)}
+    fenomenos = detectar_fenomenos(texto)
+
+    if "Negación" in fenomenos and "Contraste adversativo" not in fenomenos:
+        pos = confianza.get("Positivo", 0)
+        neg = confianza.get("Negativo", 0)
+        if pos > neg and (pos - neg) < 15:
+            confianza["Negativo"] = round(neg + 12, 2)
+            confianza["Positivo"] = round(pos - 12, 2)
+            prediccion = max(confianza, key=confianza.get)
     
     return {
         "texto_original": texto,
         "texto_procesado": texto_procesado,
         "sentimiento": prediccion,
         "aspectos": detectar_aspectos(texto),
-        "fenomenos": detectar_fenomenos(texto),
+        "fenomenos": fenomenos,
         "emociones": detectar_emociones(texto),
         "confianza": max(confianza.values()),
         "detalle_probabilidades": confianza

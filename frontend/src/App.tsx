@@ -89,9 +89,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#040b16] text-slate-50 px-6 py-8 notranslate">
+    <div className="min-h-screen bg-[#000000] text-slate-50 px-6 py-8 notranslate">
       <div className="max-w-7xl mx-auto">
-        <header className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-[#1e3a5f]">
+        <header className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-[#02070d]">
           <div>
             <div className="flex items-center gap-2">
               <Sparkles className="w-6 h-6 text-amber-400" />
@@ -109,7 +109,6 @@ export default function App() {
               <Activity className="w-3.5 h-3.5" />
               <span>{apiActiva ? "API FastAPI Conectada" : "API Desconectada"}</span>
             </div>
-            <span className="text-xs text-slate-400">By JeyJey 👾</span>
           </div>
         </header>
 

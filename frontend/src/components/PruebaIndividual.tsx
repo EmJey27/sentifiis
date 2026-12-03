@@ -36,7 +36,7 @@ export function PruebaIndividual({ comentario, setComentario, resultado, cargand
   };
 
   return (
-    <Card className="bg-[#0a1628] border-[#1e3a5f] text-slate-50">
+    <Card className="bg-[#11161f] border-[#1e3a5f] text-slate-50">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-lg font-semibold text-amber-400">
           <MessageSquare className="w-5 h-5 text-sky-400" />
@@ -63,13 +63,13 @@ export function PruebaIndividual({ comentario, setComentario, resultado, cargand
             value={comentario}
             onChange={(e) => setComentario(e.target.value)}
             placeholder="Escribe o pega un comentario sobre algún curso de la FIIS..."
-            className="bg-[#050d1a] border-[#1e3a5f] text-slate-100 placeholder:text-slate-500 focus-visible:ring-amber-400"
+            className="bg-[#0c0e11] border-[#1e3a5f] text-slate-100 placeholder:text-slate-500 focus-visible:ring-amber-400"
           />
           <div className="flex gap-2">
             <Button
             type="submit"
             disabled={cargando}
-            className="flex-1 bg-[#0055a4] hover:bg-[#004488] text-white font-semibold cursor-pointer"
+            className="flex-1 bg-[#000000] hover:bg-[#004488] text-white font-semibold cursor-pointer"
             >
             <Send className="w-4 h-4 mr-2" />
             {cargando ? "Procesando..." : "Analizar Comentario"}
@@ -90,7 +90,7 @@ export function PruebaIndividual({ comentario, setComentario, resultado, cargand
         </form>
 
         {resultado && (
-          <div className="p-4 rounded-xl bg-[#050d1a] border border-[#1e3a5f] space-y-4">
+          <div className="p-4 rounded-xl bg-[#0e0e10] border border-[#1e3a5f] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="outline" className={`gap-1.5 px-3 py-1 ${getSentimentBadge(resultado.sentimiento).className}`}>

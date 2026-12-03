@@ -35,7 +35,7 @@ export function TablaResultados({ lote, filtro, setFiltro }: Props) {
 
   return (
     <>
-      <Card className="bg-[#0a1628] border-[#1e3a5f] text-slate-50 mt-6">
+      <Card className="bg-[#000000] border-[#1e3a5f] text-slate-50 mt-6">
         <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4 pb-3">
           <CardTitle className="text-base font-semibold text-amber-400">
             Detalle de Comentarios ({lote.total_analizados} analizados)
